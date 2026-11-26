@@ -5,6 +5,7 @@ set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 MOUNT=/opt/dotfiles
+STATE=/opt/dev-state
 
 up_args=()
 if [[ "${1:-}" == --rebuild ]]; then
@@ -19,15 +20,23 @@ if [[ ! -f "${root}/.devcontainer/devcontainer.json" && ! -f "${root}/.devcontai
 fi
 
 if [[ ${#up_args[@]} -gt 0 || -z "$(docker ps -q --filter "label=devcontainer.local_folder=${root}")" ]]; then
+  # Docker would create missing bind sources as root.
+  mkdir -p "${HOME}/.copilot" "${HOME}/.config/github-copilot"
+  # One volume per project, as tools built in one image may not run in another.
+  volume="dev-local-$(basename "${root}")-$(printf '%s' "${root}" | sha256sum | cut -c1-8)"
   devcontainer up --workspace-folder "${root}" \
-    --mount "type=bind,source=${DOTFILES},target=${MOUNT}" "${up_args[@]}"
+    --mount "type=bind,source=${DOTFILES},target=${MOUNT}" \
+    --mount "type=bind,source=${HOME}/.copilot,target=${STATE}/copilot" \
+    --mount "type=bind,source=${HOME}/.config/github-copilot,target=${STATE}/github-copilot" \
+    --mount "type=volume,source=${volume},target=${STATE}/local" \
+    "${up_args[@]}"
 fi
 
 status=0
 devcontainer exec --workspace-folder "${root}" \
-  sh -c "test -d ${MOUNT} || exit 3; test -L ~/.config/nvim || ${MOUNT}/install.sh" || status=$?
+  sh -c "test -d ${MOUNT} -a -d ${STATE} || exit 3; test -L ~/.config/nvim || ${MOUNT}/install.sh" || status=$?
 if [[ ${status} -eq 3 ]]; then
-  echo "This container was created without the dotfiles mount. Run: dev --rebuild" >&2
+  echo "This container was created without the dotfiles mounts. Run: dev --rebuild" >&2
   exit 1
 elif [[ ${status} -ne 0 ]]; then
   exit "${status}"

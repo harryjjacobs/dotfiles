@@ -25,10 +25,14 @@ dev copilot       # Copilot CLI in the container
 dev --rebuild     # recreate the container
 ```
 
-`dev` builds and starts the container if needed, mounts this repo at `/opt/dotfiles`, and runs `install.sh` inside it
-the first time. Edits here show up in every container at once.
+`dev` builds and starts the container if needed, and runs `install.sh` inside it the first time. It mounts:
 
-A container created some other way (e.g. by VS Code) lacks the mount; `dev` says so, and `dev --rebuild` fixes it.
+- this repo at `/opt/dotfiles`, so edits here show up in every container at once.
+- the host's `~/.copilot` and `~/.config/github-copilot`, so Copilot logins and sessions are shared and survive rebuilds.
+  Every container opened with `dev` can read the Copilot token.
+- a Docker volume per project for tools, plugins and nvim state, so rebuilds don't download them again.
+
+A container created some other way (e.g. by VS Code) lacks the mounts; `dev` says so, and `dev --rebuild` fixes it.
 
 ## Project settings
 

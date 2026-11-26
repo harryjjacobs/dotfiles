@@ -5,7 +5,8 @@ set -euo pipefail
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OPT="${HOME}/.local/opt"
 BIN="${HOME}/.local/bin"
-mkdir -p "${OPT}" "${BIN}" "${HOME}/.config"
+# Set up by bin/dev: shared Copilot state and a per-project volume for tools and plugins.
+STATE=/opt/dev-state
 
 case "$(uname -m)" in
   x86_64) ARCH=x64 ;;
@@ -28,6 +29,19 @@ link() {
   fi
   ln -sfn "${source}" "${target}"
 }
+
+if [[ -d "${STATE}" ]]; then
+  # A new Docker volume is owned by root.
+  if [[ ! -w "${STATE}/local" ]]; then sudo -n chown "$(id -u):$(id -g)" "${STATE}/local"; fi
+  mkdir -p "${STATE}/local/opt" "${STATE}/local/nvim-data" "${STATE}/local/nvim-state" \
+    "${HOME}/.local/share" "${HOME}/.local/state" "${HOME}/.config"
+  link "${OPT}" "${STATE}/local/opt"
+  link "${HOME}/.local/share/nvim" "${STATE}/local/nvim-data"
+  link "${HOME}/.local/state/nvim" "${STATE}/local/nvim-state"
+  link "${HOME}/.copilot" "${STATE}/copilot"
+  link "${HOME}/.config/github-copilot" "${STATE}/github-copilot"
+fi
+mkdir -p "${OPT}" "${BIN}" "${HOME}/.config"
 
 # Downloads $1 to $2 and checks its SHA-256 against $3.
 fetch() {
