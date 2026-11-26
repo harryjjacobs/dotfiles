@@ -67,6 +67,11 @@ Leader is Space. Press it and wait to see all keys.
 
 Reviewing agent changes: open `<leader>gd`, stage what you accept. The next review then shows only new changes.
 
+## Sessions
+
+Starting `nvim` with no files reopens what was open last time in that folder. The session is saved on exit, without the
+file tree and diff view. `:restart` (or `ZR`) restarts nvim and keeps the session.
+
 ## Updating plugins
 
 `:lua vim.pack.update()`, then commit `nvim/nvim-pack-lock.json`.
