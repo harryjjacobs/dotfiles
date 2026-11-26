@@ -32,9 +32,31 @@ if [[ ${#up_args[@]} -gt 0 || -z "$(docker ps -q --filter "label=devcontainer.lo
     "${up_args[@]}"
 fi
 
+# Run commands with docker exec directly: the CLI's own exec relays the terminal and delays screen updates.
+config="$(devcontainer read-configuration --workspace-folder "${root}" --include-merged-configuration 2>/dev/null)"
+mapfile -t settings < <(python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+m = d["mergedConfiguration"]
+print(m.get("remoteUser") or m.get("containerUser") or "root")
+print(d["workspace"]["workspaceFolder"])
+for k, v in (m.get("remoteEnv") or {}).items():
+    if v is not None:
+        print(f"{k}={v}")
+' <<<"${config}")
+user="${settings[0]}"
+folder="${settings[1]}"
+container="$(docker ps -q --filter "label=devcontainer.local_folder=${root}" | head -n1)"
+
+# Docker's default detach keys (Ctrl-p Ctrl-q) hold back every Ctrl-p; Ctrl-_ is rarely used.
+exec_args=(-i -u "${user}" -w "${folder}" --detach-keys=ctrl-_,ctrl-_)
+if [[ -t 0 && -t 1 ]]; then exec_args+=(-t); fi
+for kv in "${settings[@]:2}"; do exec_args+=(-e "${kv}"); done
+
+run() { docker exec "${exec_args[@]}" "${container}" bash -lc 'exec "$@"' bash "$@"; }
+
 status=0
-devcontainer exec --workspace-folder "${root}" \
-  sh -c "test -d ${MOUNT} -a -d ${STATE} || exit 3; test -L ~/.config/nvim || ${MOUNT}/install.sh" || status=$?
+run sh -c "test -d ${MOUNT} -a -d ${STATE} || exit 3; test -L ~/.config/nvim || ${MOUNT}/install.sh" || status=$?
 if [[ ${status} -eq 3 ]]; then
   echo "This container was created without the dotfiles mounts. Run: dev --rebuild" >&2
   exit 1
@@ -42,5 +64,7 @@ elif [[ ${status} -ne 0 ]]; then
   exit "${status}"
 fi
 
-if [[ $# -eq 0 ]]; then set -- bash -l; fi
-exec devcontainer exec --workspace-folder "${root}" "$@"
+if [[ $# -eq 0 ]]; then
+  exec docker exec "${exec_args[@]}" "${container}" bash -l
+fi
+exec docker exec "${exec_args[@]}" "${container}" bash -lc 'exec "$@"' bash "$@"
