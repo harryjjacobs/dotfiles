@@ -7,7 +7,7 @@ vim.pack.add {
 
 local dap, dapui = require 'dap', require 'dapui'
 
--- Sets up adapters for the installed tools: codelldb (Rust, C++) and debugpy (Python).
+-- Sets up adapters for codelldb (Rust, C++) and debugpy (Python).
 require('mason-nvim-dap').setup { handlers = {} }
 dapui.setup {}
 

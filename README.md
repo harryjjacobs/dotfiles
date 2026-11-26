@@ -1,6 +1,6 @@
 # dotfiles
 
-My development setup for Rust, C++ and Python:
+My development setup for Rust, C++ and Python.
 
 - **Neovim**, with language servers, completion, Copilot, Claude Code, a file tree, side-by-side git diffs and a
   debugger.
@@ -106,5 +106,6 @@ vim.lsp.config('rust_analyzer', { settings = { ['rust-analyzer'] = { cargo = { f
 
 ## Updating
 
-- Plugins: `:lua vim.pack.update()`, then commit `nvim/nvim-pack-lock.json`.
-- Tools: change the version and checksum in `install.sh`, then run it.
+To update plugins, run `:lua vim.pack.update()` and commit `nvim/nvim-pack-lock.json`.
+
+To update a tool, change its version and checksum in `install.sh` and run it.

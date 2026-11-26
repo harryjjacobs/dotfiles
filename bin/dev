@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Opens the current project's dev container, creating it if needed, with these dotfiles installed.
-# Usage: dev [--rebuild] [command...]    Default command: a login shell.
+# Usage: dev [--rebuild] [command...]    With no command it opens a login shell.
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
@@ -33,7 +33,7 @@ if [[ ${#up_args[@]} -gt 0 || -z "$(docker ps -q --filter "label=devcontainer.lo
     "${up_args[@]}"
 fi
 
-# Run commands with docker exec directly: the CLI's own exec relays the terminal and delays screen updates.
+# Use docker exec directly. The CLI's own exec relays the terminal and delays screen updates.
 config="$(devcontainer read-configuration --workspace-folder "${root}" --include-merged-configuration 2>/dev/null)"
 mapfile -t settings < <(python3 -c '
 import json, sys

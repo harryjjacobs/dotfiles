@@ -19,7 +19,7 @@ end
 -- Open files as tabs across the top.
 require('mini.tabline').setup()
 require('mini.bufremove').setup()
--- mini.tabline has no option for this, so replace its click handler: middle click closes the buffer.
+-- Middle click closes the buffer. mini.tabline has no option for this, so replace its click handler.
 vim.cmd [[
   function! MiniTablineSwitchBuffer(buf_id, clicks, button, mod)
     if a:button ==# 'm'

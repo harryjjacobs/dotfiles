@@ -5,7 +5,7 @@ set -euo pipefail
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OPT="${HOME}/.local/opt"
 BIN="${HOME}/.local/bin"
-# Set up by bin/dev: shared Copilot state and a per-project volume for tools and plugins.
+# bin/dev mounts shared Copilot and Claude state here, plus a per-project volume for tools and plugins.
 STATE=/opt/dev-state
 
 case "$(uname -m)" in

@@ -27,7 +27,7 @@ vim.uv.new_timer():start(
   end)
 )
 
--- One session per folder: saved on exit, restored when nvim starts without files.
+-- One session per folder. It is saved on exit and restored when nvim starts without files.
 vim.o.sessionoptions = 'buffers,curdir,folds,help,tabpages,winsize'
 local session_dir = vim.fn.stdpath 'state' .. '/sessions'
 local function session_file()
