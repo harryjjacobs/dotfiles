@@ -1,9 +1,9 @@
 # dotfiles
 
-My terminal setup for Rust, C++ and Python:
+My development setup for Rust, C++ and Python:
 
-- **Neovim**, set up like an IDE: language servers, completion, Copilot, Claude Code, a file tree, side-by-side git
-  diffs and a debugger.
+- **Neovim**, with language servers, completion, Copilot, Claude Code, a file tree, side-by-side git diffs and a
+  debugger.
 - **`dev`**, a command that opens any project's dev container with this same setup inside.
 - **Shell aliases**, used in the shell and in nvim.
 
