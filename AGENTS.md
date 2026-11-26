@@ -24,10 +24,11 @@ Personal dotfiles: Neovim config, an install script and a dev container launcher
 Applies to everything: comments, docs, commit messages, and replies to the user.
 
 - Plain English. Short words.
+- Short, simple sentences. No semicolons.
 - Concise. State only what is needed. No filler, no repetition, no marketing tone.
 - Comment only when the code can't show why.
 
 ## Testing
 
-- Run `./install.sh`; it must finish without errors.
+- Run `./install.sh`. It must finish without errors.
 - Open a Rust, C++ and Python file and confirm the language server attaches (`:checkhealth vim.lsp`).

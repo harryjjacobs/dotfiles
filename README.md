@@ -1,59 +1,62 @@
 # dotfiles
 
-Neovim config and an install script for any Linux host or dev container.
+My terminal setup for Rust, C++ and Python:
+
+- **Neovim**, set up like an IDE: language servers, completion, Copilot, a file tree, side-by-side git diffs and a
+  debugger.
+- **`dev`**, a command that opens any project's dev container with this same setup inside.
+- **Shell aliases**, used in the shell and in nvim.
+
+## Requirements
+
+- Linux on x86-64 or ARM64, with `bash`, `curl` and `tar`.
+- Docker, for `dev`.
+- A Nerd Font in the terminal, for icons. The install adds JetBrainsMono Nerd Font. Select it in your terminal.
 
 ## Install
 
 ```bash
-git clone <this repo> ~/dotfiles && ~/dotfiles/install.sh
+git clone https://github.com/harryjjacobs/dotfiles ~/dotfiles
+~/dotfiles/install.sh
 ```
 
-It installs pinned nvim, lazygit, the Copilot CLI and tree-sitter into `~/.local`, then links `~/.config/nvim` and
-installs plugins, language servers and parsers. On the host it also installs a Nerd Font, the devcontainer CLI and
-`dev`. Existing files are moved aside, not deleted. `~/.local/bin` must be on `PATH`.
+Then make sure `~/.local/bin` is on `PATH`, and run `copilot` once to log in. nvim uses the same login.
 
-After install, run `:Copilot auth` once in nvim, and `copilot` once in a shell to log in.
+The install puts fixed versions of nvim, lazygit, the Copilot CLI and tree-sitter in `~/.local`, links the configs, and
+downloads plugins, language servers and parsers. If you already have your own `~/.config/nvim`, `~/.bash_aliases` or
+one of those tools in `~/.local/bin`, it is renamed to `<name>.bak-<date>` before the link replaces it. Run the install
+again at any time. It only does what's missing.
 
 ## Dev containers
 
-Run `dev` from anywhere in a project that has a `.devcontainer/` folder:
+From anywhere inside a project with a `.devcontainer/` folder:
 
 ```bash
-dev               # shell in the container
-dev nvim          # nvim in the container
-dev copilot       # Copilot CLI in the container
-dev --rebuild     # recreate the container
+dev               # shell
+dev nvim          # nvim
+dev copilot       # Copilot CLI
+dev --rebuild     # recreate the container, e.g. after changing the devcontainer config
 ```
 
-`dev` builds and starts the container if needed, and runs `install.sh` inside it the first time. It mounts:
+`dev` starts the container if it isn't running and sets it up the first time. Inside the container:
 
-- this repo at `/opt/dotfiles`, so edits here show up in every container at once.
-- the host's `~/.copilot` and `~/.config/github-copilot`, so Copilot logins and sessions are shared and survive rebuilds.
-  Every container opened with `dev` can read the Copilot token.
-- a Docker volume per project for tools, plugins and nvim state, so rebuilds don't download them again.
+- This repo is mounted, so config changes apply to every container straight away.
+- Copilot uses your host login and sessions. Any container opened with `dev` can read your Copilot token.
+- Tools and plugins live in a Docker volume per project, so a rebuild doesn't download them again.
 
-A container created some other way (e.g. by VS Code) lacks the mounts; `dev` says so, and `dev --rebuild` fixes it.
+Containers started another way, such as by VS Code, don't have these mounts. `dev` tells you. Run `dev --rebuild`
+to fix it.
 
-## Shell aliases
+## Using nvim
 
-`shell/bash_aliases` is linked to `~/.bash_aliases`, which Ubuntu's default `~/.bashrc` loads. nvim's `:!` commands
-load it too.
+### Keys
 
-## Project settings
-
-- Python tools in the project's `.venv` take precedence over Mason's. If the venv has pyright, it is used instead of
-  basedpyright.
-- clangd finds `compile_commands.json` in `build/` by itself.
-- Anything else goes in the project's `.nvim.lua`, approved once with `:trust`.
-
-## Keys
-
-Leader is Space. Press it and wait to see all keys.
+Leader is Space. Press it and wait to see every key.
 
 | Keys | Action |
 | --- | --- |
 | `Ctrl-p`, `<leader>sf` | Find file |
-| `<leader>sg` | Search text |
+| `<leader>sg` | Search text in all files |
 | `<leader><leader>` | Open buffers |
 | `Shift-h`, `Shift-l` | Previous, next buffer (tabs at the top) |
 | `<leader>bd`, `<leader>bo` | Close buffer (or middle-click its tab), close other buffers |
@@ -72,13 +75,30 @@ Leader is Space. Press it and wait to see all keys.
 | `F5`, `F10`, `<leader>db` | Debug: continue, step over, breakpoint |
 | `Ctrl-h/j/k/l` | Move between windows |
 
-Reviewing agent changes: open `<leader>gd`, stage what you accept. The next review then shows only new changes.
+### Reviewing agent changes
 
-## Sessions
+Run the agent in another terminal pane. Open files reload when it changes them. Press `<leader>gd` to see its changes
+side by side. Stage the ones you accept. The next review shows only what's new.
 
-Starting `nvim` with no files reopens what was open last time in that folder. The session is saved on exit, without the
-file tree and diff view. `:restart` (or `ZR`) restarts nvim and keeps the session.
+### Sessions
 
-## Updating plugins
+Starting `nvim` with no files reopens what was open last time in that folder. `:restart` (or `ZR`) restarts nvim and
+keeps the session.
 
-`:lua vim.pack.update()`, then commit `nvim/nvim-pack-lock.json`.
+### Per-project settings
+
+Put settings for one project in `.nvim.lua` at its root. nvim asks you to approve the file once with `:trust`. For
+example, to have rust-analyzer build with all features:
+
+```lua
+vim.lsp.config('rust_analyzer', { settings = { ['rust-analyzer'] = { cargo = { features = 'all' } } } })
+```
+
+### Shell commands
+
+`:!cmd` runs a shell command and can use the aliases in `shell/bash_aliases`.
+
+## Updating
+
+- Plugins: `:lua vim.pack.update()`, then commit `nvim/nvim-pack-lock.json`.
+- Tools: change the version and checksum in `install.sh`, then run it.
