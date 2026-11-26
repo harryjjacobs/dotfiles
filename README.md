@@ -113,3 +113,7 @@ vim.lsp.config('rust_analyzer', { settings = { ['rust-analyzer'] = { cargo = { f
 To update plugins, run `:lua vim.pack.update()` and commit `nvim/nvim-pack-lock.json`.
 
 To update a tool, change its version and checksum in `install.sh` and run it.
+
+## Licence
+
+MIT. Parts of the nvim config are based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim), also MIT.
