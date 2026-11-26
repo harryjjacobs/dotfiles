@@ -8,14 +8,27 @@ Neovim config and an install script for any Linux host or dev container.
 git clone <this repo> ~/dotfiles && ~/dotfiles/install.sh
 ```
 
-It installs pinned nvim, lazygit, the Copilot CLI and tree-sitter into `~/.local`, a Nerd Font (not in containers),
-then links `~/.config/nvim` and installs plugins, language servers and parsers. Existing files are moved aside, not
-deleted. `~/.local/bin` must be on `PATH`.
-
-Dev containers: pass this repo as the dotfiles repository (`devcontainer up --dotfiles-repository <url>`, or the VS Code
-"Dotfiles: Repository" setting).
+It installs pinned nvim, lazygit, the Copilot CLI and tree-sitter into `~/.local`, then links `~/.config/nvim` and
+installs plugins, language servers and parsers. On the host it also installs a Nerd Font, the devcontainer CLI and
+`dev`. Existing files are moved aside, not deleted. `~/.local/bin` must be on `PATH`.
 
 After install, run `:Copilot auth` once in nvim, and `copilot` once in a shell to log in.
+
+## Dev containers
+
+Run `dev` from anywhere in a project that has a `.devcontainer/` folder:
+
+```bash
+dev               # shell in the container
+dev nvim          # nvim in the container
+dev copilot       # Copilot CLI in the container
+dev --rebuild     # recreate the container
+```
+
+`dev` builds and starts the container if needed, mounts this repo at `/opt/dotfiles`, and runs `install.sh` inside it
+the first time. Edits here show up in every container at once.
+
+A container created some other way (e.g. by VS Code) lacks the mount; `dev` says so, and `dev --rebuild` fixes it.
 
 ## Project settings
 

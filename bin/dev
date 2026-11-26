@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Opens the current project's dev container, creating it if needed, with these dotfiles installed.
+# Usage: dev [--rebuild] [command...]    Default command: a login shell.
+set -euo pipefail
+
+DOTFILES="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+MOUNT=/opt/dotfiles
+
+up_args=()
+if [[ "${1:-}" == --rebuild ]]; then
+  up_args=(--remove-existing-container)
+  shift
+fi
+
+root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+if [[ ! -f "${root}/.devcontainer/devcontainer.json" && ! -f "${root}/.devcontainer.json" ]]; then
+  echo "No dev container config in ${root}" >&2
+  exit 1
+fi
+
+if [[ ${#up_args[@]} -gt 0 || -z "$(docker ps -q --filter "label=devcontainer.local_folder=${root}")" ]]; then
+  devcontainer up --workspace-folder "${root}" \
+    --mount "type=bind,source=${DOTFILES},target=${MOUNT}" "${up_args[@]}" >/dev/null
+fi
+
+status=0
+devcontainer exec --workspace-folder "${root}" \
+  sh -c "test -d ${MOUNT} || exit 3; test -L ~/.config/nvim || ${MOUNT}/install.sh" || status=$?
+if [[ ${status} -eq 3 ]]; then
+  echo "This container was created without the dotfiles mount. Run: dev --rebuild" >&2
+  exit 1
+elif [[ ${status} -ne 0 ]]; then
+  exit "${status}"
+fi
+
+if [[ $# -eq 0 ]]; then set -- bash -l; fi
+exec devcontainer exec --workspace-folder "${root}" "$@"

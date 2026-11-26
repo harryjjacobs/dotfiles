@@ -1,10 +1,11 @@
 # Agent instructions
 
-Personal dotfiles: Neovim config and an install script. Used on any Linux host or dev container.
+Personal dotfiles: Neovim config, an install script and a dev container launcher. Used on any Linux host or dev container.
 
 ## Layout
 
-- `install.sh`: pinned tools with SHA-256 checks, links, plugin install.
+- `install.sh`: pinned tools with SHA-256 checks, links, plugin install. Runs on the host and in containers.
+- `bin/dev`: opens the current project's dev container with this repo mounted.
 - `nvim/lua/config/`: options, keymaps, autocommands.
 - `nvim/lua/plugins/`: one file per area, loaded in the order listed in `init.lua`. A file returns `{ tools = {...} }`
   to have Mason install what it needs.

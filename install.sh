@@ -13,6 +13,9 @@ case "$(uname -m)" in
   *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
 esac
 
+IN_CONTAINER=false
+if [[ -f /.dockerenv || -f /run/.containerenv ]]; then IN_CONTAINER=true; fi
+
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT
 
@@ -32,7 +35,7 @@ fetch() {
   echo "$3  $2" | sha256sum -c --quiet -
 }
 
-# Args: name version url sha256 binary-path-inside-archive [tar strip count]
+# Args: name version url sha256 binary-path-inside-archive (empty: don't link) [tar strip count]
 install_tar() {
   local name="$1" version="$2" url="$3" sha="$4" bin="$5" strip="${6:-0}"
   local dir="${OPT}/${name}-${version}"
@@ -43,7 +46,7 @@ install_tar() {
     tar -xf "${TMP}/${name}.archive" -C "${dir}.partial" --strip-components="${strip}"
     mv "${dir}.partial" "${dir}"
   fi
-  link "${BIN}/$(basename "${bin}")" "${dir}/${bin}"
+  if [[ -n "${bin}" ]]; then link "${BIN}/$(basename "${bin}")" "${dir}/${bin}"; fi
 }
 
 pick() { [[ "${ARCH}" == x64 ]] && echo "$1" || echo "$2"; }
@@ -80,8 +83,31 @@ if [[ ! -d "${TS_DIR}" ]]; then
 fi
 link "${BIN}/tree-sitter" "${TS_DIR}/tree-sitter"
 
-# Fonts are only needed where the terminal runs, not in containers.
-if [[ ! -f /.dockerenv && ! -f /run/.containerenv ]] && command -v fc-cache >/dev/null; then
+# The rest of this block is only needed on the host, where the terminal runs.
+if [[ "${IN_CONTAINER}" == false ]]; then
+  # Node is only for the devcontainer CLI, so it isn't put on PATH.
+  NODE_VERSION=v24.22.3
+  install_tar node "${NODE_VERSION}" \
+    "https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-linux-${ARCH}.tar.xz" \
+    "$(pick 4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb 6e51a2ada00f0011cc266f65d98922b403d7ad88f809ca2aa615a5fe1ce6e86c)" \
+    "" 1
+
+  DEVCONTAINER_VERSION=0.90.0
+  install_tar devcontainer-cli "${DEVCONTAINER_VERSION}" \
+    "https://registry.npmjs.org/@devcontainers/cli/-/cli-${DEVCONTAINER_VERSION}.tgz" \
+    b3d40fec9d274a303a29ea91a24852887cf287701bc8d340bfc1cf970542495a "" 1
+  if [[ -e "${BIN}/devcontainer" ]] && ! grep -q "${OPT}/devcontainer-cli-" "${BIN}/devcontainer"; then
+    mv "${BIN}/devcontainer" "${BIN}/devcontainer.bak-$(date +%Y%m%d%H%M%S)"
+    echo "Moved existing ${BIN}/devcontainer aside"
+  fi
+  printf '#!/bin/sh\nexec "%s" "%s" "$@"\n' "${OPT}/node-${NODE_VERSION}/bin/node" \
+    "${OPT}/devcontainer-cli-${DEVCONTAINER_VERSION}/devcontainer.js" >"${BIN}/devcontainer"
+  chmod +x "${BIN}/devcontainer"
+
+  link "${BIN}/dev" "${DOTFILES}/bin/dev"
+fi
+
+if [[ "${IN_CONTAINER}" == false ]] && command -v fc-cache >/dev/null; then
   FONT_VERSION=v3.5.1
   FONT_DIR="${HOME}/.local/share/fonts/JetBrainsMonoNerdFont-${FONT_VERSION}"
   if [[ ! -d "${FONT_DIR}" ]]; then
@@ -96,6 +122,8 @@ fi
 
 # System packages Mason and the clipboard need.
 missing=()
+command -v git >/dev/null || missing+=(git)
+command -v cc >/dev/null || missing+=(gcc)
 command -v unzip >/dev/null || missing+=(unzip)
 python3 -c 'import ensurepip' 2>/dev/null || missing+=(python3-venv)
 command -v xclip >/dev/null || command -v xsel >/dev/null || command -v wl-copy >/dev/null || missing+=(xclip)
