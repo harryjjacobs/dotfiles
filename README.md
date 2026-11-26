@@ -4,7 +4,7 @@ My development setup for Rust, C++ and Python.
 
 - **Neovim**, with language servers, completion, Copilot, Claude Code, a file tree, side-by-side git diffs and a
   debugger.
-- **`dev`**, a command that opens any project's dev container with this same setup inside.
+- **`dev`**, a command that opens a project's dev container with this same setup inside.
 - **Shell aliases**, used in the shell and in nvim.
 
 ## Requirements
