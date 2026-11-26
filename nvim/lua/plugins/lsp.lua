@@ -23,9 +23,8 @@ local servers = {
   rust_analyzer = {
     settings = {
       ['rust-analyzer'] = {
-        check = { command = 'clippy' },
-        -- Own target dir, so it doesn't block cargo runs in a terminal.
-        cargo = { targetDir = true },
+        -- Check only the edited crate on save; whole-workspace checks are slow in large workspaces.
+        check = { command = 'clippy', workspace = false },
       },
     },
   },

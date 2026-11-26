@@ -59,7 +59,6 @@ Leader is Space. Press it and wait to see all keys.
 | `<leader>gd` | Review changes, side by side |
 | `<leader>gs` | Review staged changes |
 | `<leader>gh`, `<leader>gH` | File history, repo history |
-| `<leader>ge` | Changed files tree |
 | `<leader>gg` | Lazygit |
 | `]c`, `[c` | Next, previous change |
 | `<leader>hs`, `<leader>hr`, `<leader>hp` | Stage, reset, preview hunk |

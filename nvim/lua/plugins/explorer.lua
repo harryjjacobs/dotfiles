@@ -18,4 +18,3 @@ require('neo-tree').setup {
 
 vim.keymap.set('n', '\\', '<cmd>Neotree reveal<CR>', { desc = 'File tree' })
 vim.keymap.set('n', '<leader>e', '<cmd>Neotree toggle<CR>', { desc = 'File tree' })
-vim.keymap.set('n', '<leader>ge', '<cmd>Neotree git_status<CR>', { desc = 'Changed files tree' })
