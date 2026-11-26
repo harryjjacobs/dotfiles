@@ -1,17 +1,4 @@
-vim.pack.add {
-  'https://github.com/zbirenbaum/copilot.lua',
-  { src = 'https://github.com/coder/claudecode.nvim', version = vim.version.range '*' },
-}
-
-require('copilot').setup {
-  panel = { enabled = false },
-  suggestion = {
-    auto_trigger = true,
-    hide_during_completion = true,
-    -- Tab is mapped in completion.lua.
-    keymap = { accept = false },
-  },
-}
+vim.pack.add { { src = 'https://github.com/coder/claudecode.nvim', version = vim.version.range '*' } }
 
 -- Run `claude` in another pane. It finds this nvim (or use /ide), sees the open file and selection, and shows its edits
 -- here as diffs.

@@ -21,13 +21,12 @@ fi
 
 if [[ ${#up_args[@]} -gt 0 || -z "$(docker ps -q --filter "label=devcontainer.local_folder=${root}")" ]]; then
   # Docker would create missing bind sources as root.
-  mkdir -p "${HOME}/.copilot" "${HOME}/.config/github-copilot" "${HOME}/.claude"
+  mkdir -p "${HOME}/.copilot" "${HOME}/.claude"
   # One volume per project, as tools built in one image may not run in another.
   volume="dev-local-$(basename "${root}")-$(printf '%s' "${root}" | sha256sum | cut -c1-8)"
   devcontainer up --workspace-folder "${root}" \
     --mount "type=bind,source=${DOTFILES},target=${MOUNT}" \
     --mount "type=bind,source=${HOME}/.copilot,target=${STATE}/copilot" \
-    --mount "type=bind,source=${HOME}/.config/github-copilot,target=${STATE}/github-copilot" \
     --mount "type=bind,source=${HOME}/.claude,target=${STATE}/claude" \
     --mount "type=volume,source=${volume},target=${STATE}/local" \
     "${up_args[@]}"

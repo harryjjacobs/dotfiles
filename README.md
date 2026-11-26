@@ -2,8 +2,7 @@
 
 My development setup for Rust, C++ and Python.
 
-- **Neovim**, with language servers, completion, Copilot suggestions, a file tree, side-by-side git diffs and a
-  debugger.
+- **Neovim**, with language servers, completion, a file tree, side-by-side git diffs and a debugger.
 - **Copilot CLI and Claude Code**, run in their own terminal pane next to nvim.
 - **`dev`**, a command that opens a project's dev container with this same setup inside.
 - **Shell aliases**, used in the shell and in nvim.
@@ -23,7 +22,7 @@ git clone https://github.com/harryjjacobs/dotfiles ~/dotfiles
 
 If `~/.local/bin` didn't exist before, log out and back in so it is added to `PATH`.
 
-Run `copilot` once to log in. nvim uses the same login. Do the same with `claude` if you use it.
+Run `copilot` and `claude` once each to log in.
 
 The install puts fixed versions of nvim, lazygit, the Copilot CLI and tree-sitter in `~/.local`. It adds Claude Code if
 it's missing. It then links the configs and downloads plugins, language servers and parsers.
@@ -74,7 +73,6 @@ Leader is Space. Press it and wait to see every key.
 | `K` | Hover docs |
 | `grn`, `gra` | Rename, code action |
 | `<leader>f` | Format (also runs on save) |
-| `Tab` | Accept Copilot suggestion |
 | `<leader>ab`, `<leader>as` | Add file, send selection to Claude |
 | `<leader>aa`, `<leader>ad` | Accept, reject Claude's proposed edit |
 | `<leader>gd` | Review changes, side by side |
@@ -90,8 +88,6 @@ Leader is Space. Press it and wait to see every key.
 
 Agents such as `claude` and `copilot` are not part of nvim. Run them in another terminal pane, in the same folder or
 container. Open files reload in nvim when an agent changes them.
-
-Inside nvim, Copilot only gives inline suggestions.
 
 `claude` can also connect to nvim. It usually finds it by itself. Otherwise run `/ide`. Claude then sees the open file
 and selection, and shows each edit in nvim as a diff to accept or reject.

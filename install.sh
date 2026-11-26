@@ -39,7 +39,6 @@ if [[ -d "${STATE}" ]]; then
   link "${HOME}/.local/share/nvim" "${STATE}/local/nvim-data"
   link "${HOME}/.local/state/nvim" "${STATE}/local/nvim-state"
   link "${HOME}/.copilot" "${STATE}/copilot"
-  link "${HOME}/.config/github-copilot" "${STATE}/github-copilot"
   # Share the host's Claude login and settings, unless the project mounts its own ~/.claude.
   if [[ -d "${STATE}/claude" ]] && ! mountpoint -q "${HOME}/.claude"; then
     link "${HOME}/.claude" "${STATE}/claude"
