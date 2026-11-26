@@ -50,7 +50,7 @@ folder="${settings[1]}"
 container="$(docker ps -q --filter "label=devcontainer.local_folder=${root}" | head -n1)"
 
 # Docker's default detach keys (Ctrl-p Ctrl-q) hold back every Ctrl-p; Ctrl-_ is rarely used.
-exec_args=(-i -u "${user}" -w "${folder}" --detach-keys=ctrl-_,ctrl-_)
+exec_args=(-i -u "${user}" -w "${folder}" "--detach-keys=ctrl-_,ctrl-_")
 if [[ -t 0 && -t 1 ]]; then exec_args+=(-t); fi
 for kv in "${settings[@]:2}"; do exec_args+=(-e "${kv}"); done
 

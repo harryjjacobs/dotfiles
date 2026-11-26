@@ -8,6 +8,7 @@ container.
 - `install.sh` installs pinned tools with SHA-256 checks, links configs and installs plugins. It runs on the host and in
   containers.
 - `uninstall.sh` removes what `install.sh` added and restores the files it moved aside.
+- `test/` holds the checks CI runs.
 - `shell/bash_aliases` is linked to `~/.bash_aliases`.
 - `bin/dev` opens the current project's dev container with this repo mounted.
 - `nvim/lua/config/` holds options, keymaps and autocommands.
@@ -35,5 +36,8 @@ These apply to comments, docs, commit messages and replies to the user.
 
 ## Testing
 
-- Run `./install.sh`. It must finish without errors.
-- Open a Rust, C++ and Python file and confirm the language server attaches (`:checkhealth vim.lsp`).
+CI (`.github/workflows/ci.yml`) runs these on every push. Run them locally before pushing.
+
+- `./install.sh` must finish without errors.
+- `test/lsp.sh` checks the language servers attach for Rust, C++ and Python.
+- `shellcheck install.sh uninstall.sh bin/dev test/*.sh` and `stylua --check .` must pass.

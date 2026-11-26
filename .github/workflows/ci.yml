@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Lint shell scripts
+        run: shellcheck install.sh uninstall.sh bin/dev test/*.sh
+
+      - name: Install
+        run: |
+          ./install.sh
+          echo "${HOME}/.local/bin" >>"${GITHUB_PATH}"
+
+      - name: Check Lua formatting
+        run: ~/.local/share/nvim/mason/bin/stylua --check .
+
+      - name: Check language servers attach
+        run: test/lsp.sh
+
+      - name: Install again
+        run: ./install.sh
+
+      - name: Uninstall
+        run: |
+          ./uninstall.sh --all
+          for path in ~/.config/nvim ~/.local/bin/{nvim,lazygit,copilot,tree-sitter,claude,dev,devcontainer} \
+            ~/.local/share/nvim; do
+            if [[ -e "${path}" || -L "${path}" ]]; then
+              echo "Left behind: ${path}"
+              exit 1
+            fi
+          done
