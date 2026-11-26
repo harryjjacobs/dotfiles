@@ -2,8 +2,8 @@
 
 My terminal setup for Rust, C++ and Python:
 
-- **Neovim**, set up like an IDE: language servers, completion, Copilot, a file tree, side-by-side git diffs and a
-  debugger.
+- **Neovim**, set up like an IDE: language servers, completion, Copilot, Claude Code, a file tree, side-by-side git
+  diffs and a debugger.
 - **`dev`**, a command that opens any project's dev container with this same setup inside.
 - **Shell aliases**, used in the shell and in nvim.
 
@@ -20,12 +20,14 @@ git clone https://github.com/harryjjacobs/dotfiles ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-Then make sure `~/.local/bin` is on `PATH`, and run `copilot` once to log in. nvim uses the same login.
+Then make sure `~/.local/bin` is on `PATH`. Run `copilot` once to log in. nvim uses the same login. Do the same with
+`claude` if you use it.
 
-The install puts fixed versions of nvim, lazygit, the Copilot CLI and tree-sitter in `~/.local`, links the configs, and
-downloads plugins, language servers and parsers. If you already have your own `~/.config/nvim`, `~/.bash_aliases` or
-one of those tools in `~/.local/bin`, it is renamed to `<name>.bak-<date>` before the link replaces it. Run the install
-again at any time. It only does what's missing.
+The install puts fixed versions of nvim, lazygit, the Copilot CLI and tree-sitter in `~/.local`. It adds Claude Code if
+it's missing. It then links the configs and downloads plugins, language servers and parsers.
+
+If you already have your own `~/.config/nvim`, `~/.bash_aliases` or one of those tools in `~/.local/bin`, it is renamed
+to `<name>.bak-<date>` before the link replaces it. Run the install again at any time. It only does what's missing.
 
 ## Dev containers
 
@@ -35,13 +37,15 @@ From anywhere inside a project with a `.devcontainer/` folder:
 dev               # shell
 dev nvim          # nvim
 dev copilot       # Copilot CLI
+dev claude        # Claude Code
 dev --rebuild     # recreate the container, e.g. after changing the devcontainer config
 ```
 
 `dev` starts the container if it isn't running and sets it up the first time. Inside the container:
 
 - This repo is mounted, so config changes apply to every container straight away.
-- Copilot uses your host login and sessions. Any container opened with `dev` can read your Copilot token.
+- Copilot and Claude Code use your host logins and settings. Any container opened with `dev` can read those tokens. If
+  the project mounts its own `~/.claude`, Claude uses that instead.
 - Tools and plugins live in a Docker volume per project, so a rebuild doesn't download them again.
 
 Containers started another way, such as by VS Code, don't have these mounts. `dev` tells you. Run `dev --rebuild`
@@ -66,6 +70,8 @@ Leader is Space. Press it and wait to see every key.
 | `grn`, `gra` | Rename, code action |
 | `<leader>f` | Format (also runs on save) |
 | `Tab` | Accept Copilot suggestion |
+| `<leader>ab`, `<leader>as` | Add file, send selection to Claude |
+| `<leader>aa`, `<leader>ad` | Accept, reject Claude's proposed edit |
 | `<leader>gd` | Review changes, side by side |
 | `<leader>gs` | Review staged changes |
 | `<leader>gh`, `<leader>gH` | File history, repo history |
@@ -75,10 +81,10 @@ Leader is Space. Press it and wait to see every key.
 | `F5`, `F10`, `<leader>db` | Debug: continue, step over, breakpoint |
 | `Ctrl-h/j/k/l` | Move between windows |
 
-### Reviewing agent changes
+### Claude Code
 
-Run the agent in another terminal pane. Open files reload when it changes them. Press `<leader>gd` to see its changes
-side by side. Stage the ones you accept. The next review shows only what's new.
+Run `claude` in another pane, in the same folder or container as nvim. If it doesn't connect by itself, run `/ide`.
+Claude then sees the open file and selection, and shows each edit in nvim as a diff to accept or reject.
 
 ### Sessions
 

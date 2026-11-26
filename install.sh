@@ -40,6 +40,12 @@ if [[ -d "${STATE}" ]]; then
   link "${HOME}/.local/state/nvim" "${STATE}/local/nvim-state"
   link "${HOME}/.copilot" "${STATE}/copilot"
   link "${HOME}/.config/github-copilot" "${STATE}/github-copilot"
+  # Share the host's Claude login and settings, unless the project mounts its own ~/.claude.
+  if [[ -d "${STATE}/claude" ]] && ! mountpoint -q "${HOME}/.claude"; then
+    link "${HOME}/.claude" "${STATE}/claude"
+    # The host keeps this file outside ~/.claude. The container gets its own copy inside it.
+    link "${HOME}/.claude.json" "${STATE}/claude/.claude.json"
+  fi
 fi
 mkdir -p "${OPT}" "${BIN}" "${HOME}/.config"
 
@@ -82,6 +88,20 @@ install_tar copilot "${COPILOT_VERSION}" \
   "https://github.com/github/copilot-cli/releases/download/v${COPILOT_VERSION}/copilot-linux-${ARCH}.tar.gz" \
   "$(pick c44841916f59dcd5946b952bc17b688468c11227292d2c653101bbc58ed97a9e 35e721d7cb32928c9249d3a1784c75dca957d8307717ede1bae9e82b608c1784)" \
   copilot
+
+# Only if missing, as Claude Code updates itself after install.
+CLAUDE_VERSION=2.1.328
+if ! command -v claude >/dev/null && [[ ! -e "${BIN}/claude" ]]; then
+  CLAUDE_DIR="${OPT}/claude-${CLAUDE_VERSION}"
+  if [[ ! -d "${CLAUDE_DIR}" ]]; then
+    echo "Installing Claude Code ${CLAUDE_VERSION}"
+    fetch "https://downloads.claude.ai/claude-code-releases/${CLAUDE_VERSION}/linux-${ARCH}/claude" "${TMP}/claude" \
+      "$(pick a982d38030b97e750848add2cbb2df6d9a70d5544a22ca9b216a349ba25865e8 307f8bada27b37db7553fac75e86004e3dbff5a931ffc611b54fe710ce1eb521)"
+    mkdir -p "${CLAUDE_DIR}"
+    install -m 755 "${TMP}/claude" "${CLAUDE_DIR}/claude"
+  fi
+  link "${BIN}/claude" "${CLAUDE_DIR}/claude"
+fi
 
 # Needed by nvim-treesitter to build parsers.
 TREE_SITTER_VERSION=v0.27.2

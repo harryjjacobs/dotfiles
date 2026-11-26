@@ -53,6 +53,7 @@ require('which-key').setup {
     { '<leader>h', group = 'Git hunk', mode = { 'n', 'v' } },
     { '<leader>d', group = 'Debug' },
     { '<leader>t', group = 'Toggle' },
+    { '<leader>a', group = 'AI', mode = { 'n', 'v' } },
     { 'gr', group = 'LSP' },
   },
 }

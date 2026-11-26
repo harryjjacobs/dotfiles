@@ -43,7 +43,9 @@ require('codediff').setup { explorer = { view_mode = 'tree' } }
 
 -- Review the repo nvim was started in, not the current file's repo.
 local function codediff(args)
-  return function() vim.cmd('CodeDiff -C ' .. vim.fn.fnameescape(vim.fn.getcwd()) .. ' ' .. args) end
+  return function()
+    vim.cmd('CodeDiff -C ' .. vim.fn.fnameescape(vim.fn.getcwd()) .. ' ' .. args)
+  end
 end
 
 local map = vim.keymap.set
