@@ -20,7 +20,7 @@ fi
 
 if [[ ${#up_args[@]} -gt 0 || -z "$(docker ps -q --filter "label=devcontainer.local_folder=${root}")" ]]; then
   devcontainer up --workspace-folder "${root}" \
-    --mount "type=bind,source=${DOTFILES},target=${MOUNT}" "${up_args[@]}" >/dev/null
+    --mount "type=bind,source=${DOTFILES},target=${MOUNT}" "${up_args[@]}"
 fi
 
 status=0
