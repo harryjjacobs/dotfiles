@@ -34,6 +34,11 @@ dev --rebuild     # recreate the container
 
 A container created some other way (e.g. by VS Code) lacks the mounts; `dev` says so, and `dev --rebuild` fixes it.
 
+## Shell aliases
+
+`shell/bash_aliases` is linked to `~/.bash_aliases`, which Ubuntu's default `~/.bashrc` loads. nvim's `:!` commands
+load it too.
+
 ## Project settings
 
 - Python tools in the project's `.venv` take precedence over Mason's. If the venv has pyright, it is used instead of

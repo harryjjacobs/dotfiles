@@ -34,3 +34,11 @@ end
 vim.schedule(function()
   vim.o.clipboard = 'unnamedplus'
 end)
+
+-- Let :! use the dotfiles' bash aliases.
+local aliases = vim.fs.normalize(vim.fn.resolve(vim.fn.stdpath 'config') .. '/../shell/bash_aliases')
+local shell = vim.fs.basename(vim.o.shell)
+-- Containers often leave $SHELL unset, so nvim falls back to sh.
+if (shell == 'bash' or shell == 'sh') and vim.fn.executable 'bash' == 1 and vim.uv.fs_stat(aliases) then
+  vim.o.shell = 'env BASH_ENV=' .. aliases .. ' bash'
+end

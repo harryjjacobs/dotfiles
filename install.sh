@@ -151,6 +151,7 @@ if ((${#missing[@]})); then
 fi
 
 link "${HOME}/.config/nvim" "${DOTFILES}/nvim"
+link "${HOME}/.bash_aliases" "${DOTFILES}/shell/bash_aliases"
 
 echo "Installing nvim plugins, language servers and parsers"
 "${BIN}/nvim" --headless \

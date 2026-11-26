@@ -5,6 +5,7 @@ Personal dotfiles: Neovim config, an install script and a dev container launcher
 ## Layout
 
 - `install.sh`: pinned tools with SHA-256 checks, links, plugin install. Runs on the host and in containers.
+- `shell/bash_aliases`: linked to `~/.bash_aliases`.
 - `bin/dev`: opens the current project's dev container with this repo mounted.
 - `nvim/lua/config/`: options, keymaps, autocommands.
 - `nvim/lua/plugins/`: one file per area, loaded in the order listed in `init.lua`. A file returns `{ tools = {...} }`
