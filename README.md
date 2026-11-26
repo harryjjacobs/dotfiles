@@ -22,8 +22,6 @@ git clone https://github.com/harryjjacobs/dotfiles ~/dotfiles
 
 If `~/.local/bin` didn't exist before, log out and back in so it is added to `PATH`.
 
-Run `copilot` and `claude` once each to log in.
-
 The install puts fixed versions of nvim, lazygit, the Copilot CLI and tree-sitter in `~/.local`. It adds Claude Code if
 it's missing. It then links the configs and downloads plugins, language servers and parsers.
 
