@@ -26,7 +26,7 @@ container.
 
 These apply to comments, docs, commit messages and replies to the user.
 
-- Plain English. Short words.
+- Plain English.
 - Short, simple sentences. Avoid semicolons and colons in prose.
 - Concise. State only what is needed. No filler, no repetition, no marketing tone.
 - Comment only when the code can't show why.
