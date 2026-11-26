@@ -41,11 +41,16 @@ gitsigns.setup {
 
 require('codediff').setup { explorer = { view_mode = 'tree' } }
 
+-- Review the repo nvim was started in, not the current file's repo.
+local function codediff(args)
+  return function() vim.cmd('CodeDiff -C ' .. vim.fn.fnameescape(vim.fn.getcwd()) .. ' ' .. args) end
+end
+
 local map = vim.keymap.set
-map('n', '<leader>gd', '<cmd>CodeDiff<CR>', { desc = 'Review changes' })
-map('n', '<leader>gs', '<cmd>CodeDiff --staged<CR>', { desc = 'Review staged changes' })
+map('n', '<leader>gd', codediff '', { desc = 'Review changes' })
+map('n', '<leader>gs', codediff '--staged', { desc = 'Review staged changes' })
 map('n', '<leader>gh', '<cmd>CodeDiff history %<CR>', { desc = 'File history' })
-map('n', '<leader>gH', '<cmd>CodeDiff history<CR>', { desc = 'Repo history' })
+map('n', '<leader>gH', codediff 'history', { desc = 'Repo history' })
 map('n', '<leader>gg', function()
   vim.cmd.tabnew()
   local buf = vim.api.nvim_get_current_buf()
