@@ -7,6 +7,7 @@ container.
 
 - `install.sh` installs pinned tools with SHA-256 checks, links configs and installs plugins. It runs on the host and in
   containers.
+- `uninstall.sh` removes what `install.sh` added and restores the files it moved aside.
 - `shell/bash_aliases` is linked to `~/.bash_aliases`.
 - `bin/dev` opens the current project's dev container with this repo mounted.
 - `nvim/lua/config/` holds options, keymaps and autocommands.
@@ -21,6 +22,7 @@ container.
 - Pin tool versions in `install.sh` with their SHA-256. Only use releases at least 7 days old.
 - Never commit secrets, tokens, or downloaded binaries.
 - `install.sh` must be safe to run more than once.
+- When `install.sh` installs or links something new, make `uninstall.sh` remove it.
 
 ## Writing
 

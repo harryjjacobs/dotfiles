@@ -20,14 +20,18 @@ git clone https://github.com/harryjjacobs/dotfiles ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-Then make sure `~/.local/bin` is on `PATH`. Run `copilot` once to log in. nvim uses the same login. Do the same with
-`claude` if you use it.
+If `~/.local/bin` didn't exist before, log out and back in so it is added to `PATH`.
+
+Run `copilot` once to log in. nvim uses the same login. Do the same with `claude` if you use it.
 
 The install puts fixed versions of nvim, lazygit, the Copilot CLI and tree-sitter in `~/.local`. It adds Claude Code if
 it's missing. It then links the configs and downloads plugins, language servers and parsers.
 
 If you already have your own `~/.config/nvim`, `~/.bash_aliases` or one of those tools in `~/.local/bin`, it is renamed
 to `<name>.bak-<date>` before the link replaces it. Run the install again at any time. It only does what's missing.
+
+To remove everything it added and restore those files, run `~/dotfiles/uninstall.sh`. Add `--all` to also delete
+nvim's plugins, language servers and sessions.
 
 ## Dev containers
 
