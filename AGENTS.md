@@ -29,7 +29,7 @@ container.
 These apply to comments, docs, commit messages and replies to the user.
 
 - Plain English.
-- Short, simple sentences. Avoid semicolons and colons in prose.
+- Short, simple sentences. Use semicolons and colons sparingly.
 - Concise. State only what is needed. No filler, no repetition, no marketing tone.
 - Comment only when the code can't show why.
 
