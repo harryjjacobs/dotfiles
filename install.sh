@@ -162,12 +162,7 @@ command -v unzip >/dev/null || missing+=(unzip)
 python3 -c 'import ensurepip' 2>/dev/null || missing+=(python3-venv)
 command -v xclip >/dev/null || command -v xsel >/dev/null || command -v wl-copy >/dev/null || missing+=(xclip)
 if ((${#missing[@]})); then
-  if command -v apt-get >/dev/null && sudo -n true 2>/dev/null; then
-    echo "Installing ${missing[*]}"
-    sudo apt-get update -qq && sudo apt-get install -y -qq "${missing[@]}" >/dev/null
-  else
-    echo "Install these with your package manager: ${missing[*]}" >&2
-  fi
+  echo "Install these with your package manager: ${missing[*]}" >&2
 fi
 
 link "${HOME}/.config/nvim" "${DOTFILES}/nvim"
