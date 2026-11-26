@@ -1,7 +1,6 @@
 vim.pack.add { { src = 'https://github.com/coder/claudecode.nvim', version = vim.version.range '*' } }
 
--- Run `claude` in another pane. It finds this nvim (or use /ide), sees the open file and selection, and shows its edits
--- here as diffs.
+-- Run `claude --ide` in another pane. It sees the open file and selection, and shows its edits here as diffs.
 require('claudecode').setup { terminal = { provider = 'none' }, log_level = 'warn' }
 local map = vim.keymap.set
 map('n', '<leader>ab', '<cmd>ClaudeCodeAdd %<CR>', { desc = 'Add file to Claude' })
