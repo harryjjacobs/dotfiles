@@ -35,7 +35,7 @@ nvim's plugins, language servers and sessions.
 
 ## Dev containers
 
-From anywhere inside a project with a `.devcontainer/` folder:
+From anywhere inside a project with a `.devcontainer/` directory:
 
 ```bash
 dev               # shell
@@ -86,9 +86,9 @@ Leader is Space. Press it and wait to see every key.
 
 ### Agents
 
-Agents such as `claude` and `copilot` are not part of nvim. Run them in another terminal pane, in the same folder. In a
-dev container, run them with `dev claude` or `dev copilot` so they work on the same files as `dev nvim`. Open files
-reload in nvim when an agent changes them.
+Agents such as `claude` and `copilot` are not part of nvim. Run them in another terminal pane, in the same directory.
+In a dev container, run them with `dev claude` or `dev copilot` so they work on the same files as `dev nvim`. Open
+files reload in nvim when an agent changes them.
 
 To connect Claude to nvim, start it with `claude --ide`, or run `/ide` once it's running. It must run in the same place
 as nvim, both on the host or both in the same container. Claude then sees the open file and selection, and shows each
@@ -96,7 +96,7 @@ edit in nvim as a diff to accept or reject.
 
 ### Sessions
 
-Starting `nvim` with no files reopens what was open last time in that folder. `:restart` (or `ZR`) restarts nvim and
+Starting `nvim` with no files reopens what was open last time in that directory. `:restart` (or `ZR`) restarts nvim and
 keeps the session.
 
 ### Per-project settings
