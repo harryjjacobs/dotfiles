@@ -56,7 +56,7 @@ Leader is Space. Press it and wait to see all keys.
 | `<leader>sg` | Search text |
 | `<leader><leader>` | Open buffers |
 | `Shift-h`, `Shift-l` | Previous, next buffer (tabs at the top) |
-| `<leader>bd`, `<leader>bo` | Close buffer, close other buffers |
+| `<leader>bd`, `<leader>bo` | Close buffer (or middle-click its tab), close other buffers |
 | `\`, `<leader>e` | File tree |
 | `gd`, `grr`, `gri` | Definition, references, implementation |
 | `K` | Hover docs |
