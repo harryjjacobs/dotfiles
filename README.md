@@ -55,6 +55,8 @@ Leader is Space. Press it and wait to see all keys.
 | `Ctrl-p`, `<leader>sf` | Find file |
 | `<leader>sg` | Search text |
 | `<leader><leader>` | Open buffers |
+| `Shift-h`, `Shift-l` | Previous, next buffer (tabs at the top) |
+| `<leader>bd`, `<leader>bo` | Close buffer, close other buffers |
 | `\`, `<leader>e` | File tree |
 | `gd`, `grr`, `gri` | Definition, references, implementation |
 | `K` | Hover docs |

@@ -16,12 +16,29 @@ statusline.section_location = function()
   return '%2l:%-2v'
 end
 
+-- Open files as tabs across the top.
+require('mini.tabline').setup()
+require('mini.bufremove').setup()
+vim.keymap.set('n', '<S-h>', '<cmd>bprevious<CR>', { desc = 'Previous buffer' })
+vim.keymap.set('n', '<S-l>', '<cmd>bnext<CR>', { desc = 'Next buffer' })
+vim.keymap.set('n', '<leader>bd', function()
+  MiniBufremove.delete()
+end, { desc = 'Close buffer' })
+vim.keymap.set('n', '<leader>bo', function()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if buf ~= vim.api.nvim_get_current_buf() and vim.bo[buf].buflisted then
+      MiniBufremove.delete(buf)
+    end
+  end
+end, { desc = 'Close other buffers' })
+
 require('guess-indent').setup {}
 
 require('which-key').setup {
   delay = 0,
   spec = {
     { '<leader>s', group = 'Search', mode = { 'n', 'v' } },
+    { '<leader>b', group = 'Buffer' },
     { '<leader>g', group = 'Git' },
     { '<leader>h', group = 'Git hunk', mode = { 'n', 'v' } },
     { '<leader>d', group = 'Debug' },
