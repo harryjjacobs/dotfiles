@@ -6,6 +6,8 @@ vim.pack.add {
 
 require('neo-tree').setup {
   close_if_last_window = true,
+  -- Keep Space as the leader key inside the tree.
+  window = { mappings = { ['<space>'] = 'none' } },
   filesystem = {
     follow_current_file = { enabled = true },
     use_libuv_file_watcher = true,
